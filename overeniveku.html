@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Verification – GOV.UK</title>
+    <link rel="stylesheet" href="overeniveku.css">
+</head>
+<body>
+
+<header class="govuk-header" role="banner">
+    <div class="govuk-header__inner">
+        <svg class="crown-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 97" width="36" height="27" aria-hidden="true">
+            <path d="M25 1l20 25L66 1l21 25L107 1v56l-10 15H35L25 57V1z"/>
+            <rect x="0" y="82" width="132" height="15"/>
+        </svg>
+        <a href="#" class="govuk-header__logo-text">
+            GOV.UK
+            <span>His Majesty's Digital Service</span>
+        </a>
+    </div>
+</header>
+
+<div class="phase-banner">
+    <div class="phase-banner__inner">
+        <span class="phase-tag">BETA</span>
+        <span>Tato služba je v beta verzi. Byla v beta verzi od roku 2012. <a href="about:blank">Napište nám svůj názor</a></span>
+    </div>
+</div>
+
+<main class="govuk-main" id="main-form">
+
+    <div class="warning-box">
+        <strong>⚠ Požadavek na ověření věku</strong>
+        Podle zákona "Online Safety Act" z roku 2023, přílohy 7, odstavce 4(b), pododdílu ii, jste ze zákona povinni prokázat, že jste skutečnou lidskou osobou dospělého věku, než budete moci pokračovat. <strong>Nedodržení této povinnosti povede k zaslání silně vulgárního dopisu.</strong>
+    </div>
+
+    <h1>Potvrdit věk</h1>
+
+    <p>Než budete moci přistupovat k internetu, musíte ověřit svůj věk pomocí jedné z níže uvedených schválených metod identifikace.</p>
+    <p>Vaše dokumenty budou zpracovávány třetí stranou. Všechna data jsou uchovávána alespoň 47 let v souladu s zákonem o uchovávání dat (různé ustanovení) 2021.</p>
+
+    <div id="error-summary" class="error-summary" role="alert">
+        <h2>chyba.</h2>
+        <ul id="error-list"></ul>
+    </div>
+
+    <h2>Přijímané formy identifikace</h2>
+    <p>Je nutno zaslat <strong>alespoň jednu</strong> z následujících. Všechny dokumenty musí být platné, aktuální a čitelné. Fotografie dokumentů musí být pořízeny v přirozeném světle mezi 9:00 a 15:00.</p>
+
+    <div class="doc-list">
+        <div class="doc-item">
+            <div class="doc-icon">📘</div>
+            <div>
+                <p><strong>Pas Spojeného království</strong></p>
+                <p class="doc-note">Musí být platný. Pasy s propadlou platností jsou akceptovány pouze v případě, že jejich platnost vypršela po 1. lednu 2022, před 31. březnem 2022, v úterý nebo během státního svátku..</p>
+            </div>
+        </div>
+        <div class="doc-item">
+            <div class="doc-icon">🪪</div>
+            <div>
+                <p><strong>Řidičský průkaz Spojeného království</strong></p>
+                <p class="doc-note">Vyžadují se obě strany. Pokud neřídíte, můžete poskytnout dopis, schválený evropskou komisí, potvrzující, že neřídíte..</p>
+            </div>
+        </div>
+        <div class="doc-item">
+            <div class="doc-icon">🏦</div>
+            <div>
+                <p><strong>Nedávný bankovní výpis</strong></p>
+                <p class="doc-note">Musí být mladší než 3 měsíce. Digitální výpisy musí být vytisknuty a poté znovu naskenované. Snímky obrazovky nejsou přijímány. PDF soubory se snímkem obrazovky jsou přijímány.</p>
+            </div>
+        </div>
+        <div class="doc-item">
+            <div class="doc-icon">🐄</div>
+            <div>
+                <p><strong>Výpis z historie nákupů na službě Steam</strong></p>
+                <p class="doc-note">Musí být mladší než 3 měsíce a vykazovat alespoň jednu transakci v hodnotě 300€. Digitální výpisy musí být vytisknuty a poté znovu naskenované. Snímky obrazovky nejsou přijímány. PDF soubory se snímkem obrazovky nebudou přijímány.</p>
+            </div>
+        </div>
+        <div class="doc-item">
+            <div class="doc-icon">📜</div>
+            <div>
+                <p><strong>Dopis od lékaře potvrzující vaše narození</strong></p>
+                <p class="doc-note">Musí být na záhlaví. Emailové potvrzení jsou přijímány pouze v případě, že jsou vytisknuty a notarializovány právníkem, který také vlastní aktuální rozhlasovou licenci.</p>
+            </div>
+        </div>
+    </div>
+
+    <form id="verification-form" novalidate>
+
+        <div class="govuk-form-group">
+            <label for="doc-upload">Nahrajte svůj identifikační dokument</label>
+            <span class="hint">Maximální velikost souboru: 2MB. Povolené formáty: JPG, PNG, PDF, HEIC, DOC, XLS, TIFF, BMP, WebP, GIF (neanimované), a fax.</span>
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="doc-upload" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.tiff,.bmp,.gif" aria-describedby="upload-hint">
+                <div class="upload-icon">📎😍</div>
+                <p><span class="upload-cta">Vyberte soubor</span> nebo přetáhněte soubor sem.</p>
+                <p style="font-size:13px; margin-top:6px;">Váš identifikační dokument bude zpracován v souladu s platnými právními předpisy a enkryptován metodou 128-bitového šifrování (stejné jako online bankovnictví v roce 2003).</p>
+            </div>
+            <div class="file-name" id="file-name-display"></div>
+            <div class="govuk-error-message" id="upload-error">Vyberte soubor</div>
+        </div>
+
+        <div class="govuk-form-group">
+            <label>Souhlaste s následujícími podmínkami</label>
+            <div class="govuk-checkbox">
+                <input type="checkbox" id="check-human" name="check-human">
+                <label for="check-human">souhlasím, že jsem lidská osoba a ne pes, společnost nebo AI jazykový model, který se snaží získat přístup k obsahu pro dospělé</label>
+            </div>
+            <div class="govuk-checkbox">
+                <input type="checkbox" id="check-age" name="check-age">
+                <label for="check-age">Potvrzuji, že mám 18 nebo více let, nebo že budu mít 18 let během následujících 47 let</label>
+            </div>
+            <div class="govuk-checkbox">
+                <input type="checkbox" id="check-data" name="check-data">
+                <label for="check-data">Souhlasím s tím, že můj identifikační dokument bude sdílen s His Majesty's Revenue and Customs, DVLA, NHS, Capita a jakoukoli subsidiární společností Capita, která zatím nebyla zasahována v datové zranitelnosti</label>
+            </div>
+            <div class="govuk-error-message" id="checkbox-error">Musíte zaškrtnout všechny políčka, abyste mohli pokračovat</div>
+        </div>
+
+        <button type="submit" class="govuk-button" id="submit-btn">
+            Potvrdit a odeslat mé dokumenty
+        </button>
+
+        <p style="font-size: 14px; color: #505a5f; margin-top: 12px;">
+            Tato stránka vyprší po 2 minutách nečinnosti. Váš postup nebude uložen.
+        </p>
+
+    </form>
+
+    <div class="fine-print">
+        <p><strong>Co se stane s vašimi údaji?</strong></p>
+        <p>Váš dokument zpracovává AgeVerify Solutions Ltd, dceřiná společnost společnosti DataHarvest International GmbH, která je zcela vlastněnou divizí holdingové společnosti na Kajmanských ostrovech, jejíž skutečné vlastnictví není veřejně zveřejněno z důvodů obchodní citlivosti.</p>
+        <p>Podle GDPR máte právo požádat o vymazání vašich údajů. Žádosti musí být podány písemně poštou do našeho sídla v Dublinu. Naším cílem je reagovat do 47 let.</p>
+        <p>Pokud nechcete dokumenty odesílat, můžete místo toho zavolat naše centrum podpory: +421 123 651 679 (otevřeno v pondělí až ve středu, 10:15–10:45, vyloučeny svátky, srpen a dny, kdy se operátor cítí nevolně).</p>
+    </div>
+
+</main>
+
+<div id="success-screen" class="govuk-main">
+    <div class="tick-circle">✓</div>
+    <h1>Ověření věku bylo úspěšné</h1>
+    <p>Děkujeme. Vaše dokumenty byly přijaty.</p>
+    <p>Budete dostávat potvrzovací dopis poštou do 6–8 týdnů.</p>
+    <p>Nyní se můžete přihlásit k internetu.</p>
+    <p style="margin-top: 24px; font-size: 14px; color: #505a5f;">
+        Vaše ověření vyprší za 12 měsíců. Budete muset tento proces opakovat každoročně.<br>
+        Pokud se Vám věk změní, musíte nás informovat během 30 dní.
+    </p>
+    <a href="nakupni-seznam.html" class="govuk-button" style="margin-top: 32px; text-decoration: none; display: inline-block;">
+        Pokračovat na Web
+    </a>
+</div>
+
+<footer class="govuk-footer">
+    <div class="govuk-footer__inner">
+        <div class="govuk-footer__links">
+            <a href="#">Pomoc</a>
+            <a href="#">Sušenky</a>
+            <a href="#">Kontakt</a>
+            <a href="#">Podmínky použití</a>
+            <a href="#">Ochrana osobních údajů (124 stran)</a>
+            <a href="#">Verze v Izraelském jazyce</a>
+        </div>
+        <p style="color: aliceblue;"> Vaněk copyright 2013 - Postavené pro Internet Explorer 8 v rozlišení 1024×768.</p>
+    </div>
+</footer>
+
+<script src="script-ageverif.js"></script>
+
+</body>
+</html>
